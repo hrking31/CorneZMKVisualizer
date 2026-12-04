@@ -61,7 +61,8 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,png,svg,ico,webmanifest}"],
         // Firebase (sesion-….js, ~180 KB) no se descarga por adelantado: solo lo usa quien
         // entra con su cuenta. Se guarda la primera vez que se pide y desde ahí sirve sin red
-        globIgnores: ["**/sesion-*.js"],
+        // og-image.png solo la piden las redes al compartir el enlace
+        globIgnores: ["**/sesion-*.js", "**/og-image.png"],
         runtimeCaching: [
           {
             urlPattern: /\/assets\/sesion-[\w-]+\.js$/,
