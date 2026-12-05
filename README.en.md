@@ -15,7 +15,7 @@
 
 An installable web app that draws your **Corne** keyboard from your **ZMK** firmware, explains what every key does on every layer and helps you learn it by practising. I built it to avoid getting lost while learning my own layout, whose configuration lives in [CorneRey-zmk](https://github.com/hrking31/CorneRey-zmk). The app's interface is in Spanish.
 
-[![Check and deploy](https://github.com/hrking31/CorneKeymapVisualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/hrking31/CorneKeymapVisualizer/actions/workflows/ci.yml)
+[![Check and deploy](https://github.com/hrking31/CorneZMKVisualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/hrking31/CorneZMKVisualizer/actions/workflows/ci.yml)
 
 ## Screenshots
 
@@ -66,8 +66,8 @@ React · TypeScript · Vite · CSS · Tailwind CSS · Firebase (Authentication, 
 You need [Node.js](https://nodejs.org) 22.13 or later and Git.
 
 ```bash
-git clone https://github.com/hrking31/CorneKeymapVisualizer.git
-cd CorneKeymapVisualizer
+git clone https://github.com/hrking31/CorneZMKVisualizer.git
+cd CorneZMKVisualizer
 npm install
 npm run dev
 ```

@@ -1,5 +1,5 @@
 {
-  "name": "corne-keymap-visualizer-rey",
+  "name": "corne-zmk-visualizer",
   "version": "2.0.0",
   "private": true,
   "description": "Visualizador interactivo del layout de un teclado Corne con firmware ZMK",

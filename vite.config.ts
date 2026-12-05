@@ -31,8 +31,8 @@ export default defineConfig({
       // pide Google Play para publicarla como Trusted Web Activity
       manifest: {
         id: "/",
-        name: "Corne Rey ZMK",
-        short_name: "CorneRey",
+        name: "Corne ZMK Visualizer",
+        short_name: "Corne ZMK",
         description:
           "Visualizador interactivo del layout de un teclado Corne con firmware ZMK: qué hace cada tecla en cada capa.",
         lang: "es",

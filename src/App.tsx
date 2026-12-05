@@ -682,7 +682,7 @@ export default function App({ tecladoInicial }: Props) {
             {/* El código de la app: el logo de GitHub, sin texto (el pie no tiene sitio) */}
             <a
               className="firma-github"
-              href="https://github.com/hrking31/CorneKeymapVisualizer"
+              href="https://github.com/hrking31/CorneZMKVisualizer"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Código en GitHub"
