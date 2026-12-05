@@ -58,6 +58,23 @@ const guardarInvertido = (invertido: boolean) => {
   }
 };
 
+// Las luces bajo las teclas vienen encendidas; apagarlas se recuerda en este dispositivo
+const CLAVE_LUCES = "corne-luces";
+const leerLuces = () => {
+  try {
+    return localStorage.getItem(CLAVE_LUCES) !== "apagadas";
+  } catch {
+    return true;
+  }
+};
+const guardarLuces = (encendidas: boolean) => {
+  try {
+    localStorage.setItem(CLAVE_LUCES, encendidas ? "encendidas" : "apagadas");
+  } catch {
+    // Sin almacenamiento solo se pierde el recuerdo; la opción sigue funcionando
+  }
+};
+
 const avisoSinReconocer = (original: string) =>
   `No se reconoció «${original}». Revisa tu .keymap o escribe aquí qué hace.`;
 
@@ -166,6 +183,7 @@ export default function App({ tecladoInicial }: Props) {
   const mitadAbajo = useRef(false);
   // Apilado: false = izquierda arriba (como siempre), true = derecha arriba
   const [invertido, setInvertido] = useState(leerInvertido);
+  const [luces, setLuces] = useState(leerLuces);
 
   // Práctica (memoria muscular): la app pide una tecla o un texto y se pulsa en el teclado
   // físico. Sus ventanas: elegir qué practicar y los récords
@@ -409,6 +427,14 @@ export default function App({ tecladoInicial }: Props) {
   const conCuenta = !tecladoInicial && cuenta.sesion !== "cerrada";
   const demo = !tecladoInicial && cuenta.sesion === "cerrada";
 
+  const opcionLuces: OpcionMenu = {
+    texto: luces ? "Apagar luces" : "Encender luces",
+    alElegir: () => {
+      guardarLuces(!luces);
+      setLuces(!luces);
+    },
+  };
+
   // Las opciones del menú de ajustes (⚙). Mientras se edita no aparece: manda «Listo».
   // Practicando: elegir qué practicar, los récords y salir
   const menu: OpcionMenu[] = [];
@@ -427,6 +453,7 @@ export default function App({ tecladoInicial }: Props) {
     if (mio) {
       menu.push({ texto: "Editar", alElegir: () => setEditando(true) });
       menu.push(...opcionesPractica);
+      menu.push(opcionLuces);
       // Abre el selector de archivos (en el mismo clic: los navegadores lo exigen)
       menu.push({ texto: "Actualizar .keymap", alElegir: () => selectorKeymap?.click() });
       menu.push({ texto: "Copia de respaldo", alElegir: () => setCopiaAbierta(true) });
@@ -454,6 +481,7 @@ export default function App({ tecladoInicial }: Props) {
         alElegir: cuenta.entrar,
       },
       ...opcionesPractica,
+      opcionLuces,
       // Vuelve a la pantalla de ingreso
       { texto: "Atrás", alElegir: () => setVerDemo(false) },
     );
@@ -577,7 +605,15 @@ export default function App({ tecladoInicial }: Props) {
         {botonesDeCapa}
       </header>
 
-      <div className={"keyboard-container" + (invertido ? " invertido" : "") + (practica.activa ? " practicando" : "")}>
+      <div
+        className={
+          "keyboard-container" +
+          (invertido ? " invertido" : "") +
+          (practica.activa ? " practicando" : "") +
+          // Al editar y al practicar, sin luces: estorbarían
+          (luces && !modoEdicion && !practica.activa ? " con-luces" : "")
+        }
+      >
         <Bloque
           id="left-side"
           lado="left"

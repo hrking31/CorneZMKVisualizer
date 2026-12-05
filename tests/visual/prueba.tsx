@@ -10,6 +10,7 @@ import { tecladoVacio } from "../../src/teclados/basico";
 import type { TecladoConfig } from "../../src/teclados/tipos";
 import keymap from "../keymaps/corne-rey.keymap?raw";
 import "../../src/style.css";
+import "../../src/editor.css";
 
 const { teclado: importado } = importarKeymap(
   leerKeymap(keymap),

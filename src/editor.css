@@ -736,3 +736,63 @@ body:has(.menu-ajustes) h1 {
     border-bottom-width: 4px;
   }
 }
+
+/* ===== LUCES BAJO LAS TECLAS (2026-12-05, maqueta aprobada por el autor) =====
+   El efecto Swirl de ZMK, como en la pantalla de ingreso. Cada tecla lleva un halo en su
+   ::before (así no choca con las animaciones de las teclas de capa, que van en la tecla).
+   --luz-x es la columna de cada tecla contando de izquierda a derecha en las dos mitades:
+   de ahí sale su retraso y el arcoíris cruza el teclado entero. No cambia ninguna medida. */
+@property --luz {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #e61919;
+}
+
+.split.left .key:nth-child(6n + 1) { --luz-x: 5; }
+.split.left .key:nth-child(6n + 2) { --luz-x: 4; }
+.split.left .key:nth-child(6n + 3) { --luz-x: 3; }
+.split.left .key:nth-child(6n + 4) { --luz-x: 2; }
+.split.left .key:nth-child(6n + 5) { --luz-x: 1; }
+.split.left .key:nth-child(6n + 6) { --luz-x: 0; }
+.split.left .key:nth-last-child(3) { --luz-x: 5.6; }
+.split.left .key:nth-last-child(2) { --luz-x: 4.6; }
+.split.left .key:nth-last-child(1) { --luz-x: 3.6; }
+
+.split:not(.left) .key:nth-child(6n + 1) { --luz-x: 7.5; }
+.split:not(.left) .key:nth-child(6n + 2) { --luz-x: 8.5; }
+.split:not(.left) .key:nth-child(6n + 3) { --luz-x: 9.5; }
+.split:not(.left) .key:nth-child(6n + 4) { --luz-x: 10.5; }
+.split:not(.left) .key:nth-child(6n + 5) { --luz-x: 11.5; }
+.split:not(.left) .key:nth-child(6n + 6) { --luz-x: 12.5; }
+.split:not(.left) .key:nth-last-child(3) { --luz-x: 6.9; }
+.split:not(.left) .key:nth-last-child(2) { --luz-x: 7.9; }
+.split:not(.left) .key:nth-last-child(1) { --luz-x: 8.9; }
+
+.keyboard-container.con-luces .key::before {
+  content: "";
+  position: absolute;
+  /* Hasta el borde de fuera de la tecla: el halo solo se pinta alrededor */
+  inset: -1px -1px -4px;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 2px calc(var(--key-size) * 0.16) calc(var(--key-size) * 0.03)
+    color-mix(in srgb, var(--luz) 55%, transparent);
+  animation: swirl 6s linear infinite;
+  animation-delay: calc(var(--luz-x) * 0.42s - 6s);
+}
+
+@keyframes swirl {
+  0%, 100% { --luz: #e61919; }
+  16.66% { --luz: #e6e619; }
+  33.33% { --luz: #19e619; }
+  50% { --luz: #19e6e6; }
+  66.66% { --luz: #1919e6; }
+  83.33% { --luz: #e619e6; }
+}
+
+/* Con «reducir movimiento», el arcoíris queda quieto */
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-container.con-luces .key::before {
+    animation-play-state: paused;
+  }
+}
