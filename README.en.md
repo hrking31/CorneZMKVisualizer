@@ -43,6 +43,7 @@ An installable web app that draws your **Corne** keyboard from your **ZMK** firm
 | ⌨️ **Your keyboard** | Load your ZMK `.keymap` and your layers appear (up to 10) |
 | ✏️ **Your descriptions** | Write what each key does; it's saved in the cloud |
 | 🫳 **Animated layers** | They show which keys to hold, and in what order, to reach each layer |
+| 🌈 **Lights** | ZMK's rainbow effect under the keys, like on the real keyboard; can be turned off |
 | 🎯 **Practice** | Timed rounds by key group, words or sentences, with records |
 | 💾 **Backup** | Your keyboard in a file, to restore whenever you want |
 | 📱 **Any screen** | Fits without scrolling, installable and works offline |
@@ -89,6 +90,7 @@ None. The Firebase configuration is in `src/firebase/config.ts` and is public by
 On your phone, «Add to Home screen» installs it as an app.
 
 - **View a layer:** tap its button; the keys you must hold animate.
+- **Lights:** ⚙ → **Apagar luces** (*Turn lights off*) or **Encender luces** (*Turn lights on*). Remembered on that device.
 - **Edit:** ⚙ → **Editar** (*Edit*). The name is typed into the title, ✎ renames the layer, 🌐 sets language and system, and tapping a key lets you write what it does. **✓** finishes.
 - **Changed your firmware:** ⚙ → **Actualizar .keymap** (*Update .keymap*). You see a summary before applying, and your descriptions are kept.
 - **Backup:** ⚙ → **Copia de respaldo** (*Backup*) and **Restaurar copia** (*Restore backup*). Records aren't included.
@@ -129,6 +131,12 @@ On your phone, «Add to Home screen» installs it as an app.
 | `npm run test:reglas` | Firestore security rules (needs Java 21) |
 
 Before the first visual test: `npx playwright install --only-shell chromium`.
+
+## License
+
+The code is released under the [MIT](LICENSE) license. © 2026 Hernando Rey.
+
+The example keyboard (`src/assets/zmk-corne.keymap`) comes from the [ZMK](https://github.com/zmkfirmware/zmk) project and keeps its own license.
 
 ---
 

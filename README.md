@@ -43,6 +43,7 @@ Aplicación web instalable que dibuja tu teclado **Corne** a partir de tu firmwa
 | ⌨️ **Tu teclado** | Cargas tu `.keymap` de ZMK y aparecen tus capas (hasta 10) |
 | ✏️ **Tus descripciones** | Escribes qué hace cada tecla y se guarda en la nube |
 | 🫳 **Capas animadas** | Muestran qué teclas mantener, y en qué orden, para llegar a cada capa |
+| 🌈 **Luces** | El efecto arcoíris de ZMK bajo las teclas, como en el teclado real; se pueden apagar |
 | 🎯 **Práctica** | Rondas contra el reloj por grupos de teclas, palabras o frases, con récords |
 | 💾 **Copia de respaldo** | Tu teclado en un archivo, para restaurarlo cuando quieras |
 | 📱 **En cualquier pantalla** | Cabe sin desplazamiento, instalable y sin conexión |
@@ -89,6 +90,7 @@ No usa ninguna. La configuración de Firebase está en `src/firebase/config.ts` 
 En el celular, «Añadir a pantalla de inicio» la deja instalada como una app.
 
 - **Ver una capa:** toca su botón; las teclas que hay que mantener se animan.
+- **Luces:** ⚙ → **Apagar luces** o **Encender luces**. Se recuerda en ese dispositivo.
 - **Editar:** ⚙ → **Editar**. El nombre se escribe en el título, ✎ cambia el nombre de la capa, 🌐 el idioma y el sistema, y al tocar una tecla escribes qué hace. **✓** termina.
 - **Cambiaste tu firmware:** ⚙ → **Actualizar .keymap**. Ves un resumen antes de aplicar y tus descripciones se conservan.
 - **Respaldo:** ⚙ → **Copia de respaldo** y **Restaurar copia**. Los récords no van en la copia.
@@ -129,6 +131,12 @@ En el celular, «Añadir a pantalla de inicio» la deja instalada como una app.
 | `npm run test:reglas` | Las reglas de seguridad de Firestore (necesita Java 21) |
 
 Antes de la primera prueba visual: `npx playwright install --only-shell chromium`.
+
+## Licencia
+
+El código se publica bajo la licencia [MIT](LICENSE). © 2026 Hernando Rey.
+
+El teclado de ejemplo (`src/assets/zmk-corne.keymap`) viene del proyecto [ZMK](https://github.com/zmkfirmware/zmk) y conserva su propia licencia.
 
 ---
 
