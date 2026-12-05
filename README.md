@@ -15,7 +15,7 @@
 
 Aplicación web instalable que dibuja tu teclado **Corne** a partir de tu firmware **ZMK**, explica qué hace cada tecla en cada capa y te ayuda a aprenderlo practicando. La hice para no perderme mientras aprendía mi propia distribución, cuya configuración está en [CorneRey-zmk](https://github.com/hrking31/CorneRey-zmk).
 
-[![Revisar y publicar](https://github.com/hrking31/corne-keymap-visualizer-rey/actions/workflows/ci.yml/badge.svg)](https://github.com/hrking31/corne-keymap-visualizer-rey/actions/workflows/ci.yml)
+[![Revisar y publicar](https://github.com/hrking31/CorneKeymapVisualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/hrking31/CorneKeymapVisualizer/actions/workflows/ci.yml)
 
 ## Capturas
 
@@ -66,8 +66,8 @@ React · TypeScript · Vite · CSS · Tailwind CSS · Firebase (Authentication, 
 Necesitas [Node.js](https://nodejs.org) 22.13 o superior y Git.
 
 ```bash
-git clone https://github.com/hrking31/corne-keymap-visualizer-rey.git
-cd corne-keymap-visualizer-rey
+git clone https://github.com/hrking31/CorneKeymapVisualizer.git
+cd CorneKeymapVisualizer
 npm install
 npm run dev
 ```
